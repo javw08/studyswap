@@ -1,0 +1,332 @@
+/* =====================================================================
+   StudySwap – Stylesheet
+   Nach dem CD-Manual (Kapitel 06 der Dokumentation):
+   - Schrift: Arial
+   - Luzernblau: Logo, Linien, Links
+   - Nachtblau:  Titel, Tabellenköpfe, Navigation, Footer
+   - Hellblau:   Hintergrundflächen, z. B. Filterbereich
+   - Koralle:    nur Kaufen-Button, Preis, Hinweis «ausgefüllt»
+                 (Schrift darauf immer Nachtblau, nie Weiss)
+   - Schwarz:    Fliesstext
+   - Graublau:   Nebentext, Hinweise
+   ===================================================================== */
+
+:root {
+    --luzernblau: #0074E4;
+    --nachtblau:  #0B2545;
+    --hellblau:   #E6F1FD;
+    --koralle:    #FF6F4F;
+    --schwarz:    #000000;
+    --graublau:   #6B7F99;
+    --weiss:      #FFFFFF;
+
+    /* feine Linien: Luzernblau, aufgehellt */
+    --linie:      rgba(0, 116, 228, 0.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: var(--schwarz);
+    background: var(--weiss);
+    line-height: 1.5;
+}
+
+a { color: var(--luzernblau); }
+a:hover { color: var(--nachtblau); }
+
+h1, h2, h3 { color: var(--nachtblau); }
+
+.inhalt {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main.inhalt { padding-top: 32px; padding-bottom: 56px; }
+
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+    background: var(--weiss);                    /* Logo nur auf Weiss oder Hellblau */
+    border-bottom: 3px solid var(--luzernblau);  /* Linie in Luzernblau */
+}
+.kopf-inhalt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+.logo {
+    display: block;
+    padding: 4px 0;                              /* Schutzzone rund ums Logo */
+}
+.logo img {
+    display: block;
+    height: 48px;                                /* Querformat für Kopfzeilen */
+    width: auto;
+}
+.navigation a {
+    color: var(--nachtblau);
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 24px;
+}
+.navigation a:hover { color: var(--luzernblau); }
+
+
+/* ---------- Filterbereich (Hellblau) ---------- */
+.filter {
+    background: var(--hellblau);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 40px;
+}
+.filter h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+.filter p  { margin: 0 0 22px; }
+
+.suche {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+}
+.suche label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--nachtblau);
+}
+.suche select {
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--schwarz);
+    background: var(--weiss);
+    padding: 10px 12px;
+    border: 1px solid var(--graublau);
+    border-radius: 8px;
+    min-width: 230px;
+}
+.suche select:focus {
+    outline: 2px solid var(--luzernblau);
+    outline-offset: 1px;
+}
+.suche button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--weiss);
+    background: var(--luzernblau);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    cursor: pointer;
+}
+.suche button:hover { background: var(--nachtblau); }
+
+
+/* ---------- Abschnittstitel mit Linie ---------- */
+.abschnitt {
+    font-size: 22px;
+    margin: 0 0 22px;
+}
+.abschnitt::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 8px;
+    background: var(--luzernblau);
+}
+
+
+/* ---------- Allgemeine Bausteine ---------- */
+.fach {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--luzernblau);
+}
+.klein { font-size: 14px; color: var(--graublau); margin: 4px 0; }
+
+/* Preis: Koralle mit nachtblauer Schrift */
+.preis {
+    display: inline-block;
+    background: var(--koralle);
+    color: var(--nachtblau);
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+.preis-gross {
+    font-size: 30px;
+    padding: 6px 16px;
+    margin: 18px 0 6px;
+}
+
+/* Hinweis «ausgefüllt» (Bücher mit Notizen) */
+.ausgefuellt {
+    display: inline-block;
+    border: 2px solid var(--koralle);
+    color: var(--nachtblau);
+    background: var(--weiss);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 1px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.hinweis {
+    background: var(--hellblau);
+    border-left: 4px solid var(--luzernblau);
+    padding: 14px 18px;
+    border-radius: 6px;
+}
+
+
+/* ---------- Bücherliste nach der Suche ---------- */
+.buchliste { display: grid; gap: 18px; }
+
+.buch {
+    background: var(--weiss);
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+    padding: 20px 22px;
+}
+.buch h3 { margin: 4px 0; }
+
+.angebote {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--linie);
+}
+.angebote a {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--linie);
+    text-decoration: none;
+    color: var(--schwarz);
+}
+.angebote a:hover { background: var(--hellblau); }
+.angebote .preis { min-width: 96px; text-align: center; }
+.keine { margin-top: 14px; }
+
+
+/* ---------- Karten «Neu auf StudySwap» ---------- */
+.karten {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+.karte {
+    display: block;
+    background: var(--weiss);
+    border: 1px solid var(--linie);
+    border-top: 3px solid var(--luzernblau);
+    border-radius: 12px;
+    padding: 18px;
+    text-decoration: none;
+    color: var(--schwarz);
+    transition: transform .15s, box-shadow .15s;
+}
+.karte:hover {
+    color: var(--schwarz);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(11, 37, 69, .12);
+}
+.karte h3 { margin: 4px 0 12px; font-size: 18px; }
+.karte-unten {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* ---------- Detailseite ---------- */
+.zurueck { margin: 0 0 18px; }
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 36px;
+    background: var(--weiss);
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+    padding: 28px;
+}
+.detail h1 { margin: 4px 0; font-size: 28px; }
+.detail h2 { font-size: 18px; margin: 22px 0 6px; }
+.detail-bild img { width: 100%; border-radius: 8px; margin-bottom: 10px; }
+
+.kein-foto {
+    background: var(--hellblau);
+    color: var(--nachtblau);
+    border-radius: 8px;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-weight: bold;
+}
+.kein-foto img { width: 80px; height: auto; margin: 0; border-radius: 0; }   /* Mindestbreite Bildmarke: 80 px */
+
+.spar { color: var(--nachtblau); font-weight: bold; margin: 0 0 18px; }
+
+.fakten { list-style: none; padding: 0; margin: 0 0 8px; }
+.fakten li { padding: 8px 0; border-bottom: 1px solid var(--linie); }
+.fakten strong { color: var(--nachtblau); }
+
+/* Kaufen-Button: Koralle, Schrift Nachtblau */
+.kaufen {
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--nachtblau);
+    background: var(--koralle);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 28px;
+    margin-top: 22px;
+    cursor: pointer;
+}
+.kaufen:disabled { opacity: .55; cursor: not-allowed; }
+
+
+/* ---------- Fusszeile (Nachtblau) ---------- */
+.fuss {
+    background: var(--nachtblau);
+    color: var(--weiss);
+    padding: 28px 0;
+    font-size: 14px;
+}
+.fuss p { margin: 2px 0; }
+.fuss-name { font-weight: bold; font-size: 18px; }
+.fuss-klein { color: var(--hellblau); opacity: .8; }
+
+
+/* ---------- Handy ---------- */
+@media (max-width: 700px) {
+    .detail { grid-template-columns: 1fr; }
+    .suche label, .suche select, .suche button { width: 100%; min-width: 0; }
+    .filter { padding: 22px; }
+    .filter h1 { font-size: 24px; }
+    .logo img { height: 40px; }
+    .navigation a { margin-left: 14px; }
+}
